@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101124">
+  <title>별빛 우체국 — 오늘의 별길</title>
+  <meta name="description" content="별빛을 모아 밤하늘 우편을 배달하는 하루 한 판 경로 퍼즐">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="별빛 우체국 처음으로"><span class="brand-mark">✦</span><span>별빛 우체국</span></a>
+      <button class="text-button" id="howToOpen" type="button">도움말</button>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow" id="dateLabel"></p>
+      <h1 id="title">오늘의 별길</h1>
+      <p class="subtitle">별을 모두 지나 <strong>달빛 우체통</strong>까지 가세요.</p>
+    </section>
+
+    <section class="game-card" aria-label="별길 퍼즐">
+      <div class="status-row">
+        <div><span class="status-label">남은 별</span><strong id="starsLeft">0</strong></div>
+        <div><span class="status-label">걸음</span><strong id="moves">0</strong></div>
+        <button class="icon-button" id="restart" type="button" aria-label="처음부터 다시 하기">↺</button>
+      </div>
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="퍼즐 보드"></div>
+        <div class="win-panel is-hidden" id="winPanel" aria-live="polite">
+          <div class="seal">✦</div>
+          <p class="eyebrow">배달 완료</p>
+          <h2>밤하늘에 편지를 띄웠어요</h2>
+          <p id="winCopy"></p>
+          <div class="win-actions"><button class="primary-button" id="share" type="button">결과 공유</button><button class="secondary-button" id="playAgain" type="button">다시 걷기</button></div>
+        </div>
+      </div>
+      <p class="hint" id="hint">인접한 칸을 눌러 별빛 길을 이어 보세요.</p>
+    </section>
+
+    <section class="below-game">
+      <div class="legend"><span><i class="dot start-dot"></i>출발</span><span><i class="dot star-dot"></i>별빛</span><span><i class="dot goal-dot"></i>우체통</span></div>
+      <p class="personal-best" id="best">오늘의 기록을 남겨보세요.</p>
+    </section>
+  </main>
+
+  <dialog id="howTo"><div class="modal"><button class="close" id="howToClose" aria-label="닫기">×</button><p class="eyebrow">이용 방법</p><h2>별을 빠짐없이 담아<br>달빛 우체통으로</h2><ol><li>출발 칸에서 시작합니다.</li><li>상하좌우로 맞닿은 칸만 이동할 수 있어요.</li><li>모든 별빛을 모은 뒤 우체통에 도착하면 성공입니다.</li></ol><p class="modal-note">되돌아가고 싶다면 이미 지나온 마지막 칸을 누르세요.</p></div></dialog>
+  <footer>하루 한 번, 잠깐의 밤 산책.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
